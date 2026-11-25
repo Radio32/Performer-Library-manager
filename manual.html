@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Library Manager Quick Reference</title>
+<meta name="description" content="Quick reference for the Performer Library Manager: drum kits for Performer Drums on the disting NT, the Performer's drum patterns and phrase libraries, and the Launch Control XL 3 map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=20261106">
+<style>
+  .mtoc { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 600 15px var(--font-display); text-transform: uppercase; letter-spacing: .06em; }
+  .mtoc a { color: var(--muted); text-decoration: none; }
+  .mtoc a:hover { color: var(--fg); }
+  .msec { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: grid; gap: 10px; scroll-margin-top: 12px; }
+  .msec p, .msec li { max-width: 76ch; }
+  .msec ol, .msec ul { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+  .msec h3 { margin-top: 4px; }
+  .mcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 26px; align-items: start; }
+  .mtable { overflow-x: auto; }
+  .mtable table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .mtable th, .mtable td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); }
+  .mtable th { font: 600 13px var(--font-display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .mtable tr:last-child td { border-bottom: 0; }
+  .mtable td:first-child { font-weight: 600; white-space: nowrap; }
+  .mtable code { white-space: nowrap; }
+  kbd { font: 12px var(--font-mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--bg); white-space: nowrap; }
+  @media (max-width: 560px) { .msec { padding: 14px; } .mtable td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Performer Drums · disting NT · Conducting Performer</div>
+    <h1>Library Manager — Quick Reference</h1>
+    <p class="lede">The four pages on one sheet: drum kits for the Performer Drums plug-in, the Performer's drum patterns, its phrase libraries, and the Launch Control XL 3 map. Everything happens in your browser; no file is uploaded anywhere.</p>
+    <nav class="tabs" aria-label="Pages">
+      <a class="tab" href="index.html#kits">Kits</a>
+      <a class="tab" href="index.html#patterns">Patterns</a>
+      <a class="tab" href="library.html">Library</a>
+      <a class="tab" href="controller.html">Controller</a>
+      <a class="tab on" href="manual.html" aria-current="page">Manual</a>
+    </nav>
+  </header>
+
+  <nav class="mtoc" aria-label="Contents">
+    <a href="#start">Start</a><a href="#kits">Kits</a><a href="#patterns">Patterns</a><a href="#library">Library</a><a href="#controller">Controller</a><a href="#keys">Keys</a><a href="#trouble">Troubleshooting</a>
+  </nav>
+
+  <section class="msec" id="start">
+    <h2>Start</h2>
+    <div class="mtable"><table>
+      <thead><tr><th>To…</th><th>Go to</th></tr></thead>
+      <tbody>
+        <tr><td>Make a drum kit for the NT</td><td><b>Kits</b>: set the kit number and name, drop sounds on the slots, <b>Save to card…</b></td></tr>
+        <tr><td>Edit the Performer's drum patterns</td><td><b>Patterns</b>: <b>Open DRUMS.LIB…</b> from the card, edit, <b>Save library</b></td></tr>
+        <tr><td>Tidy bass lines, melodies, drums or progressions</td><td><b>Library</b>: open a <code>.LIB</code> file, select, copy, move, rename, <b>Save</b></td></tr>
+        <tr><td>Map a Launch Control XL 3</td><td><b>Controller</b>: click a control, pick its job, <b>Save XL3.MAP</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>Use <b>Chrome or Edge</b> to save straight to a card. Other browsers download the files (a zip for kits) instead, which you copy to the card yourself.</p>
+  </section>
+
+  <section class="msec" id="kits">
+    <h2>Kits</h2>
+    <ol>
+      <li><b>Kit number</b> (0–999): program change N selects kit N, and the Performer's pattern NNN plays it. Program change only reaches 0–127.</li>
+      <li><b>Name</b>: up to 8 characters (letters, digits, <code>! &amp; +</code>, no spaces). It shows on the NT's screen and in the folder name <code>NNN-Name</code>.</li>
+      <li><b>Sounds</b>: drop several anywhere on the page, or a whole folder, or use <b>Add sounds…</b> / <b>Open a kit folder…</b>. Drop on a slot to put a sound exactly there. Each slot has <b>▶ Play</b>, <b>Replace</b> and <b>Remove</b>.</li>
+      <li><b>Save to card…</b>: choose the card's <code>samples</code> folder (or one inside it, such as <code>samples/Performer Drums</code>). If the kit folder exists, it asks before replacing its sounds. Or <b>Download zip</b>.</li>
+      <li>Restart the NT: it looks for new samples when it starts.</li>
+    </ol>
+    <div class="mcols">
+      <div class="mtable">
+        <h3>Which slot a file goes to</h3>
+        <table>
+          <thead><tr><th>Slot</th><th>Names it recognises</th></tr></thead>
+          <tbody>
+            <tr><td>BD</td><td><code>KICK</code> <code>KIK</code> <code>BD</code></td></tr>
+            <tr><td>SNR</td><td><code>SNARE</code> <code>SNR</code> <code>SD</code></td></tr>
+            <tr><td>CHH</td><td><code>CHH</code> <code>HH</code> <code>CH</code></td></tr>
+            <tr><td>OHH</td><td><code>OHH</code> <code>OH</code></td></tr>
+            <tr><td>CLP</td><td><code>CLAP</code> <code>CLP</code> <code>CP</code></td></tr>
+            <tr><td>P1</td><td><code>PERC1</code> <code>PRC1</code> <code>P1</code> <code>TOM</code> <code>RIM</code></td></tr>
+            <tr><td>P2</td><td><code>PERC2</code> <code>PRC2</code> <code>P2</code> <code>SHAKER</code> <code>COW</code></td></tr>
+            <tr><td>CYM</td><td><code>CYM</code> <code>CRASH</code> <code>RIDE</code></td></tr>
+          </tbody>
+        </table>
+        <p class="help">A name counts at the start of the file name, after a leading number (<code>1KIK-001</code>) or after <code>_</code> or <code>-</code>; the first match wins, any case. Files that name no voice fill the free slots alphabetically. Files starting with <code>_</code> or <code>.</code> are ignored. Same rules as the plug-in.</p>
+      </div>
+      <div class="mtable">
+        <h3>What gets written (kit 12)</h3>
+        <table>
+          <thead><tr><th>Slot</th><th>File</th></tr></thead>
+          <tbody>
+            <tr><td>BD</td><td><code>1KIK-012.wav</code></td></tr>
+            <tr><td>CLP</td><td><code>2CLP-012.wav</code></td></tr>
+            <tr><td>CHH</td><td><code>3CHH-012.wav</code></td></tr>
+            <tr><td>OHH</td><td><code>4OHH-012.wav</code></td></tr>
+            <tr><td>SNR</td><td><code>5SNR-012.wav</code></td></tr>
+            <tr><td>P1</td><td><code>6PRC1-012.wav</code></td></tr>
+            <tr><td>P2</td><td><code>7PRC2-012.wav</code></td></tr>
+            <tr><td>CYM</td><td><code>8CYM-012.wav</code></td></tr>
+          </tbody>
+        </table>
+        <p class="help">In the folder <code>012-Name</code>. 24-bit, 32-bit and float sources are written as 24-bit; 8- and 16-bit as 16-bit (with dither).</p>
+      </div>
+    </div>
+    <h3>Converting options</h3>
+    <ul>
+      <li><b>Convert to 48 kHz</b> (on): resamples with a 64-tap windowed sinc.</li>
+      <li><b>Trim silence</b> (on) before and after the sound. <b>Make identical stereo mono</b> (on): stereo files whose sides are the same become mono.</li>
+      <li><b>Normalise to −0.3 dBFS</b> (off).</li>
+    </ul>
+    <p>The summary shows how much of the plug-in's sample memory the kit uses. Over its 2 MB default, raise <em>Sample memory</em> in the plug-in's specification, or long sounds get cut short. Pitch, decay, drive and the rest are set on the NT and saved in its presets.</p>
+  </section>
+
+  <section class="msec" id="patterns">
+    <h2>Patterns</h2>
+    <p class="libnote"><span><b>One drum library per card:</b> the Performer reads its drum patterns from <code>LIBRARY/DRUMS.LIB</code>. <b>Open DRUMS.LIB…</b> to change it; <b>New library</b> starts an empty one that <b>replaces</b> the card's library when saved as <code>DRUMS.LIB</code>. Keep a copy of the old file.</span></p>
+    <ul>
+      <li><b>Pattern N plays kit N</b>: the kit track sends program change N when it starts. New and imported patterns go at the end, so the others keep their numbers (and kits).</li>
+      <li><b>Fields</b>: name, style, length (1–4 bars of 1/16), tempo (40–255), swing (50–75 %).</li>
+      <li><b>Grid</b>: eight lanes, BD SNR CHH OHH CLP P1 P2 CYM. Click a step to set it, <kbd>⇧</kbd>-click or right-click for an accent, drag to paint. Click a voice's name to hear it.</li>
+      <li><b>Play</b> with the built-in drum machine (no samples needed), the matching kit from a kits folder (<b>Open kits folder…</b>, e.g. <code>BY KIT</code>), or the kit on the Kits page. Swing, velocities (90, accents 127) and the closed hat cutting the open one play as on the Performer.</li>
+      <li><b>Mark</b> steps: hold <kbd>⌥</kbd>/<kbd>Alt</kbd> and drag, or switch <b>Mark</b> on. Then copy, cut, delete; paste goes to the mark's top left, also into another pattern. To copy bar 1 to bar 2: mark bar 1, copy, <kbd>⌥</kbd>-click bar 2's first step, paste.</li>
+      <li><b>Import MIDI…</b>: drum notes go to the lanes. The pattern pack's notes (60–67), General MIDI drums and the <code>loops</code> layout are recognised; longer files become several 4-bar patterns, and swing is read from the timing.</li>
+      <li><b>Export</b> a pattern as MIDI with <b>General MIDI notes</b> (channel 10, for a DAW) or <b>Pattern pack notes (60–67)</b>, for midi2lib.</li>
+      <li><b>Save library</b> writes over the opened file (Chrome/Edge) or downloads it. Format 6, Conducting Performer v29 and later; an unchanged library comes out byte for byte the same.</li>
+    </ul>
+  </section>
+
+  <section class="msec" id="library">
+    <h2>Library</h2>
+    <p>Previews and tidies the phrase libraries in the card's <code>LIBRARY</code> folder: <code>BASS.LIB</code>, <code>MELODY.LIB</code>, <code>DRUMS.LIB</code>, <code>PROGS.LIB</code>. One of each kind per card; nothing is written until you save.</p>
+    <ul>
+      <li><b>Two panes</b>: open a library in each (or drop the file on a pane) to copy between them. To bring in phrases from another file (a backup, a friend's), open it in the second pane and copy them into the card's library; saving the other file under the same name would replace the card's library, not add to it.</li>
+      <li><b>Preview</b>: each phrase as a small piano roll or drum grid, progressions as chords. <kbd>Space</kbd> or double-click plays it at its tempo with the built-in sounds (an 80s-style drum machine, filtered bass, lead, soft chords).</li>
+      <li><b>Phrase fields</b>: name, category, tempo, swing, key. <b>Progressions</b> get a chord editor: root, type, length, voicing (inversion), move, duplicate, delete, add, transpose.</li>
+      <li><b>Categories</b> are the Performer's STYLE on S1. <b>Move to…</b> puts the selection in another or a new category; the <b>Categories</b> list adds, renames, deletes and reorders them. Renaming one to another's name joins the two. Up to 16 categories; an empty one isn't saved.</li>
+      <li><b>Between libraries</b>: bass lines and melodies paste into each other's library; drum patterns and progressions only into their own kind.</li>
+      <li><b>Save</b> puts each category's phrases together (the Performer browses them as runs). A phrase nobody edited is written back byte for byte.</li>
+    </ul>
+    <p class="libnote"><span><b>After moving or deleting phrases:</b> pattern and drum chain entries remember the number they were loaded from (<code>LIB 012</code>), and SAVE on S1 writes back to that number. Load the entry from the library again before saving it back.</span></p>
+  </section>
+
+  <section class="msec" id="controller">
+    <h2>Controller</h2>
+    <p>Maps a <b>Novation Launch Control XL 3</b> to the Conducting Performer: 24 encoders, 8 faders, 16 buttons and the 8 side buttons.</p>
+    <ol>
+      <li>Click a control on the drawing. <b>Does</b> picks its job; <b>Which</b> picks the track (T1–T8), voice, LFO, fill, repeat rate, section (A–P) or drum chain entry where the job needs one. Encoders and faders take values, buttons take actions.</li>
+      <li><b>It sends</b>: CC or Note, number, channel, and absolute (0–127) or relative (65 up, 63 down) values. The encoders' and faders' defaults follow the Launch Control XL factory template.</li>
+      <li>In <b>Novation Components</b>, set the XL 3's custom mode to send the same messages.</li>
+      <li><b>Save XL3.MAP</b> and put it in the root of the Performer's SD card. The Performer reads it at start; T8 SYSTEM UTILS reloads it. <b>Copy as text</b> shows the same lines.</li>
+    </ol>
+    <div class="mtable"><table>
+      <thead><tr><th>Group</th><th>Jobs</th></tr></thead>
+      <tbody>
+        <tr><td>Perform</td><td>Drum fill 1–8 (hold), beat repeat (hold), capture</td></tr>
+        <tr><td>Conductor</td><td>Transpose (−24…+24), degree (Auto, I–VII), chord colour, chord jump; next chord</td></tr>
+        <tr><td>Song</td><td>Swing, tempo; a section A–P next, the next section, the playlist play / stop</td></tr>
+        <tr><td>Tracks</td><td>Density, magnet, spread, octave, track transpose, rotate, gate and note probability, gate length, arp mode, octaves and gate; mute, solo, all tracks on, select, previous/next track</td></tr>
+        <tr><td>Drums</td><td>Voice chance, voice slot, density, fill amount, swing; voice mute, a drum chain entry, the next entry, the drum chain on/off</td></tr>
+        <tr><td>Modulation</td><td>LFO 1–4 rate, shape, phase</td></tr>
+        <tr><td>Transport</td><td>Play/stop, record, tap tempo</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Suggested layout</b> fills the whole map: transpose, degree, colour, jump, drum density, drum fill, swing and tempo on encoder row 1, track octave on row 2, voice chance on row 3, track density on the faders, track and voice mutes on the button rows; PAGE ▲ the next section, PAGE ▼ the drum chain's next entry, FN1 capture, FN2 the playlist. The map is kept in this browser until you change it.</p>
+  </section>
+
+  <section class="msec" id="keys">
+    <h2>Keys</h2>
+    <div class="mcols">
+      <div class="mtable"><h3>Patterns</h3><table><tbody>
+        <tr><td><kbd>⇧</kbd>-click / right-click</td><td>Accent</td></tr>
+        <tr><td><kbd>⌥</kbd>-drag</td><td>Mark steps</td></tr>
+        <tr><td><kbd>⌘C</kbd> <kbd>⌘X</kbd> <kbd>⌘V</kbd></td><td>Copy, cut, paste the mark</td></tr>
+        <tr><td><kbd>⌫</kbd></td><td>Clear the marked steps</td></tr>
+        <tr><td><kbd>⌘A</kbd> / <kbd>Esc</kbd></td><td>Mark everything / clear the mark</td></tr>
+        <tr><td><kbd>⌘Z</kbd></td><td>Undo</td></tr>
+      </tbody></table></div>
+      <div class="mtable"><h3>Library</h3><table><tbody>
+        <tr><td><kbd>⇧</kbd>-click / <kbd>⌘</kbd>-click</td><td>Select a range / add or remove one</td></tr>
+        <tr><td><kbd>⌘A</kbd></td><td>Select all (in the pane clicked last)</td></tr>
+        <tr><td><kbd>⌘C</kbd> <kbd>⌘X</kbd> <kbd>⌘V</kbd> <kbd>⌘D</kbd></td><td>Copy, cut, paste after the selection, duplicate</td></tr>
+        <tr><td><kbd>⌫</kbd></td><td>Delete</td></tr>
+        <tr><td><kbd>⌥↑</kbd> <kbd>⌥↓</kbd></td><td>Move the selected phrases up / down</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Select the row above / below (<kbd>⇧</kbd> extends)</td></tr>
+        <tr><td><kbd>⏎</kbd> / double-click</td><td>Rename</td></tr>
+        <tr><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td><td>Undo / redo</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>Play / stop</td></tr>
+      </tbody></table></div>
+    </div>
+    <p class="help">On Windows and Linux, <kbd>Ctrl</kbd> instead of <kbd>⌘</kbd>, <kbd>Alt</kbd> instead of <kbd>⌥</kbd>.</p>
+  </section>
+
+  <section class="msec" id="trouble">
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><b>“Save to card” is greyed out:</b> it needs Chrome or Edge, a kit name and at least one sound. <b>Download zip</b> works in any browser.</li>
+      <li><b>The NT doesn't show the new kit:</b> restart it, and check the folder is inside the card's <code>samples</code> folder.</li>
+      <li><b>A long sound stops early:</b> the kit is over the plug-in's 2 MB sample memory; raise it in the plug-in's specification, or trim the sound.</li>
+      <li><b>A pattern plays the wrong kit:</b> pattern N plays kit N. Give the kit the pattern's number on the Kits page.</li>
+      <li><b>An edited pattern saved over the wrong phrase:</b> after moving or deleting phrases on the Library page, load the entry from the library again before SAVE on S1.</li>
+      <li><b>The page looks like an old version:</b> hard refresh with <kbd>⌘⇧R</kbd> (<kbd>Ctrl+Shift+R</kbd>).</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <a href="https://github.com/Radio32/Performer-Library-manager">Source</a> ·
+    <a href="https://github.com/Radio32/Conducting-Performer-docs">Conducting Performer</a>
+  </footer>
+</div>
+</body>
+</html>

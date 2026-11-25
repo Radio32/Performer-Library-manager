@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Performer Library Manager</title>
+<meta name="description" content="Prepare drum kits for the Performer Drums plug-in on the Expert Sleepers disting NT, and edit the Performer's drum patterns: drop sounds on eight slots, save a ready-named kit folder, play and edit patterns with your kits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=20261106">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Performer Drums · disting NT</div>
+    <h1>Library Manager</h1>
+    <p class="lede">Make kits for the Performer Drums plug-in, and edit the Performer's drum patterns with them. Everything happens in your browser; no file is uploaded anywhere.</p>
+    <nav class="tabs" aria-label="Pages">
+      <a class="tab" href="#kits" id="tabKits">Kits</a>
+      <a class="tab" href="#patterns" id="tabPatterns">Patterns</a>
+      <a class="tab" href="library.html">Library</a>
+      <a class="tab" href="controller.html">Controller</a>
+    </nav>
+  </header>
+
+  <div id="pageKits" class="page">
+
+  <section class="kitbar" aria-label="Kit">
+    <div class="field">
+      <label for="kitNumber">Kit number</label>
+      <input id="kitNumber" type="number" min="0" max="999" value="1" inputmode="numeric">
+      <p class="help" id="numberHelp">Program change N selects kit N. The Performer's pattern NNN plays kit NNN.</p>
+    </div>
+    <div class="field">
+      <label for="kitName">Name <span class="count" id="nameCount">0/8</span></label>
+      <input id="kitName" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="Groove">
+      <p class="help">Up to 8 letters or digits. It shows on the NT's screen.</p>
+    </div>
+    <div class="folder">
+      <span class="help">Folder on the card</span>
+      <code id="folderName">001-</code>
+    </div>
+    <fieldset class="opts">
+      <legend>Converting</legend>
+      <label><input type="checkbox" id="optRate" checked> Convert to 48 kHz</label>
+      <label><input type="checkbox" id="optTrim" checked> Trim silence</label>
+      <label><input type="checkbox" id="optMono" checked> Make identical stereo mono</label>
+      <label><input type="checkbox" id="optNorm"> Normalise to −0.3 dBFS</label>
+    </fieldset>
+  </section>
+
+  <section aria-label="Slots">
+    <div class="slots-head">
+      <h2>Slots</h2>
+      <div class="btnrow">
+        <label class="btn" for="pickMany">Add sounds…</label>
+        <input id="pickMany" type="file" accept="audio/*,.wav,.aif,.aiff,.aifc" multiple hidden>
+        <label class="btn" for="pickFolder">Open a kit folder…</label>
+        <input id="pickFolder" type="file" webkitdirectory multiple hidden>
+        <button class="btn" id="clearAll" type="button">Clear all</button>
+      </div>
+    </div>
+    <p class="help">Drop several sounds anywhere on the page and they go to the slots their names point to (kick, snare, hh…), the rest into free slots. Drop on a slot to put a sound exactly there.</p>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <section class="export" aria-label="Save">
+    <div class="summary" id="summary"></div>
+    <div class="btnrow">
+      <button class="btn primary" id="saveCard" type="button">Save to card…</button>
+      <button class="btn" id="saveZip" type="button">Download zip</button>
+    </div>
+    <div class="confirm" id="confirm" hidden></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="notes">
+    <div>
+      <h3>On the card</h3>
+      <p>Put the kit folder in the card's <code>samples</code> folder, or a folder inside it such as <code>samples/Performer Drums</code>. The NT looks for new samples when it starts, so restart it after adding a kit.</p>
+    </div>
+    <div>
+      <h3>What gets written</h3>
+      <p>WAV files at the sound's own resolution (24-bit sources stay 24-bit, 16-bit stay 16-bit), named <code>1KIK-012.wav</code>, <code>5SNR-012.wav</code> and so on, so each lands on its voice. Pitch, decay, drive and the rest are set on the NT and saved in its presets.</p>
+    </div>
+    <div>
+      <h3>Files it reads</h3>
+      <p>WAV and AIFF in any browser; MP3, FLAC, Ogg and others where the browser can decode them. "Save to card" needs Chrome or Edge; other browsers download a zip instead.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <div id="pagePatterns" class="page" hidden>
+    <section class="libbar" aria-label="Drum library">
+      <div class="libinfo">
+        <span class="help">Drum library</span>
+        <code id="libName">No library open</code>
+        <span class="help" id="libCount"></span>
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="libOpen" type="button">Open DRUMS.LIB…</button>
+        <input id="libPick" type="file" accept=".lib,.LIB" hidden>
+        <button class="btn" id="libNew" type="button">New library</button>
+        <label class="btn" for="midiPick">Import MIDI…</label>
+        <input id="midiPick" type="file" accept=".mid,.midi,audio/midi" multiple hidden>
+        <button class="btn primary" id="libSave" type="button" disabled>Save library</button>
+      </div>
+      <div class="libnote libhelp">
+        <p><b>One drum library per card.</b> The Performer reads its drum patterns from one file, <code>LIBRARY/DRUMS.LIB</code>. There can't be two drum libraries on the same card.</p>
+        <ul>
+          <li><b>Open DRUMS.LIB…</b> to change the card's library: your edits, new patterns and imports go into it, and <b>Save library</b> writes over that file.</li>
+          <li><b>New library</b> starts a completely new, empty one. None of the card's patterns come with it, and saving it as <code>DRUMS.LIB</code> on the card <b>replaces</b> the library there. Keep a copy of the old file if you may want it back.</li>
+        </ul>
+        <p>Pattern <b>N</b> plays kit <b>N</b>: the kit track sends program change N when it starts. New and imported patterns go at the end, so the numbers of the others never change.</p>
+      </div>
+    </section>
+
+    <div class="patterns">
+      <section class="plist" aria-label="Patterns">
+        <div class="plist-head">
+          <h2>Patterns</h2>
+          <div class="btnrow">
+            <button class="btn small" id="patNew" type="button">New</button>
+            <button class="btn small" id="patDup" type="button">Duplicate</button>
+            <button class="btn small danger" id="patDel" type="button">Delete</button>
+          </div>
+        </div>
+        <ol class="plist-items" id="patList"></ol>
+      </section>
+
+      <section class="editor" aria-label="Pattern">
+        <div class="pfields">
+          <div class="field pnum"><span class="help">Pattern</span><code id="patNumber">—</code></div>
+          <div class="field"><label for="patName">Name</label><input id="patName" type="text" maxlength="31" spellcheck="false"></div>
+          <div class="field"><label for="patStyle">Style</label><input id="patStyle" type="text" maxlength="31" spellcheck="false"></div>
+          <div class="field small"><label for="patBars">Bars</label>
+            <select id="patBars"><option value="16">1</option><option value="32">2</option><option value="48">3</option><option value="64">4</option></select></div>
+          <div class="field small"><label for="patBpm">Tempo</label><input id="patBpm" type="number" min="40" max="255" value="120"></div>
+          <div class="field small"><label for="patSwing">Swing %</label><input id="patSwing" type="number" min="50" max="75" value="50"></div>
+        </div>
+
+        <div class="transport">
+          <button class="btn primary" id="play" type="button" aria-pressed="false">▶ Play</button>
+          <div class="field kitsrc">
+            <label for="kitSource">Plays with</label>
+            <select id="kitSource">
+              <option value="synth" selected>The built-in drum machine (no samples needed)</option>
+              <option value="match">The matching kit from a kits folder</option>
+              <option value="kits">The kit on the Kits page</option>
+            </select>
+          </div>
+          <label class="btn" for="kitsFolder">Open kits folder…</label>
+          <input id="kitsFolder" type="file" webkitdirectory multiple hidden>
+          <span class="help" id="kitPlaying"></span>
+        </div>
+
+        <div class="btnrow markbar">
+          <button class="btn small" id="markMode" type="button" aria-pressed="false" title="On: dragging marks steps instead of setting them (or hold ⌥ / Alt while dragging)">Mark</button>
+          <button class="btn small" id="markCopy" type="button" title="⌘C / Ctrl+C">Copy</button>
+          <button class="btn small" id="markCut" type="button" title="⌘X / Ctrl+X">Cut</button>
+          <button class="btn small" id="markPaste" type="button" title="⌘V / Ctrl+V: at the mark's top left">Paste</button>
+          <button class="btn small danger" id="markDel" type="button" title="⌫ / Delete: clear the marked steps">Delete</button>
+          <button class="btn small" id="markUndo" type="button" title="⌘Z / Ctrl+Z">Undo</button>
+          <span class="help" id="markInfo"></span>
+        </div>
+        <div class="grid" id="grid" role="grid" aria-label="Steps"></div>
+        <p class="help">Click a step to set it, SHIFT + click (or right click) for an accent. Drag to paint. Click a voice's name to hear it.</p>
+        <p class="help"><b>Marking:</b> hold ⌥ (Alt) and drag over steps, or turn <b>Mark</b> on and drag. Then copy, cut or delete them. Paste puts the copied steps at the top left of the mark, so to copy bar 1 into bar 2, mark bar 1 and copy, then ⌥-click the first step of bar 2 and paste. Copied steps can be pasted into another pattern too. ⌘A marks the whole pattern, Esc clears the mark, ⌘Z undoes.</p>
+
+        <div class="btnrow exportrow">
+          <span class="help">Export this pattern as MIDI:</span>
+          <button class="btn small" id="midiGm" type="button">General MIDI notes</button>
+          <button class="btn small" id="midiPack" type="button">Pattern pack notes (60–67)</button>
+        </div>
+        <p class="status" id="patStatus" role="status" aria-live="polite"></p>
+        <div class="confirm" id="patConfirm" hidden></div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <a href="https://github.com/Radio32/Performer-Library-manager">Source</a> ·
+    <a href="https://github.com/Radio32/Conducting-Performer-docs">Conducting Performer</a>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="js/naming.js?v=20261106"></script>
+<script src="js/audio.js?v=20261106"></script>
+<script src="js/drumlib.js?v=20261106"></script>
+<script src="js/synth.js?v=20261106"></script>
+<script src="js/app.js?v=20261106"></script>
+<script src="js/patterns.js?v=20261106"></script>
+</body>
+</html>
