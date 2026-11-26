@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261106">
+<link rel="stylesheet" href="style.css?v=20261126">
 </head>
 <body>
 <div class="wrap">
@@ -29,7 +29,7 @@
   <section class="kitbar" aria-label="Kit">
     <div class="field">
       <label for="kitNumber">Kit number</label>
-      <input id="kitNumber" type="number" min="0" max="999" value="1" inputmode="numeric">
+      <input id="kitNumber" type="number" min="0" max="999" inputmode="numeric" autocomplete="off">
       <p class="help" id="numberHelp">Program change N selects kit N. The Performer's pattern NNN plays kit NNN.</p>
     </div>
     <div class="field">
@@ -43,10 +43,10 @@
     </div>
     <fieldset class="opts">
       <legend>Converting</legend>
-      <label><input type="checkbox" id="optRate" checked> Convert to 48 kHz</label>
-      <label><input type="checkbox" id="optTrim" checked> Trim silence</label>
-      <label><input type="checkbox" id="optMono" checked> Make identical stereo mono</label>
-      <label><input type="checkbox" id="optNorm"> Normalise to −0.3 dBFS</label>
+      <label><input type="checkbox" id="optRate" autocomplete="off"> Convert to 48 kHz</label>
+      <label><input type="checkbox" id="optTrim" autocomplete="off"> Trim silence</label>
+      <label><input type="checkbox" id="optMono" autocomplete="off"> Make identical stereo mono</label>
+      <label><input type="checkbox" id="optNorm" autocomplete="off"> Normalise to −0.3 dBFS</label>
     </fieldset>
   </section>
 
@@ -187,11 +187,11 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
-<script src="js/naming.js?v=20261106"></script>
-<script src="js/audio.js?v=20261106"></script>
-<script src="js/drumlib.js?v=20261106"></script>
-<script src="js/synth.js?v=20261106"></script>
-<script src="js/app.js?v=20261106"></script>
-<script src="js/patterns.js?v=20261106"></script>
+<script src="js/naming.js?v=20261126"></script>
+<script src="js/audio.js?v=20261126"></script>
+<script src="js/drumlib.js?v=20261126"></script>
+<script src="js/synth.js?v=20261126"></script>
+<script src="js/app.js?v=20261126"></script>
+<script src="js/patterns.js?v=20261126"></script>
 </body>
 </html>

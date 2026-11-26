@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261106">
+<link rel="stylesheet" href="style.css?v=20261126">
 <style>
   .mtoc { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 600 15px var(--font-display); text-transform: uppercase; letter-spacing: .06em; }
   .mtoc a { color: var(--muted); text-decoration: none; }
@@ -109,9 +109,10 @@
     </div>
     <h3>Converting options</h3>
     <ul>
-      <li><b>Convert to 48 kHz</b> (on): resamples with a 64-tap windowed sinc.</li>
-      <li><b>Trim silence</b> (on) before and after the sound. <b>Make identical stereo mono</b> (on): stereo files whose sides are the same become mono.</li>
-      <li><b>Normalise to −0.3 dBFS</b> (off).</li>
+      <li><b>Convert to 48 kHz</b>: resamples with a 64-tap windowed sinc.</li>
+      <li><b>Trim silence</b> before and after the sound. <b>Make identical stereo mono</b>: stereo files whose sides are the same become mono.</li>
+      <li><b>Normalise to −0.3 dBFS</b>.</li>
+      <li>All four start off, and the kit number and name start blank, on every visit.</li>
     </ul>
     <p>The summary shows how much of the plug-in's sample memory the kit uses. Over its 2 MB default, raise <em>Sample memory</em> in the plug-in's specification, or long sounds get cut short. Pitch, decay, drive and the rest are set on the NT and saved in its presets.</p>
   </section>
